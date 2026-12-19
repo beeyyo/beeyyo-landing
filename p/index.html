@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Open in beeyyo</title>
+  <meta name="description" content="Open this product in the beeyyo grocery delivery app.">
+  <meta name="theme-color" content="#ffc72e">
+  <meta name="robots" content="noindex">
+
+  <link rel="icon" href="../assets/favicon.ico">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../assets/beeyyo_yellow_app-icon_dark_192.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="beeyyo">
+  <meta property="og:title" content="Check this out on beeyyo">
+  <meta property="og:description" content="Tap to open this product in the beeyyo app.">
+  <meta property="og:image" content="https://beeyyo.com/assets/beeyyo_yellow_social-avatar_yellow_1080.png">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Chettan+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* Values mirror the app's design tokens (lib/theme/design_tokens.dart). */
+    :root {
+      --yellow: #ffc72e;          /* brandSeed: fills only, never text */
+      --yellow-soft: #ffe396;     /* brandContainer */
+      --ink: #1f2322;             /* brandInk: text on cream and on yellow */
+      --cream: #fff7e0;           /* lightBackground */
+      --muted: #6b6b6b;           /* lightTextSecondary */
+      --border: rgba(31, 35, 34, 0.12);
+      --glow: rgba(255, 199, 46, 0.5);
+      --r-md: 12px; --r-lg: 16px; --r-xl: 24px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100%; }
+    body {
+      min-height: 100vh; min-height: 100dvh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 24px 16px; padding-bottom: max(24px, env(safe-area-inset-bottom));
+      background:
+        radial-gradient(ellipse at 50% 0, rgba(255, 227, 150, 0.7), transparent 55%),
+        var(--cream);
+      color: var(--ink);
+      font-family: 'Baloo Chettan 2', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      text-align: center;
+      -webkit-tap-highlight-color: transparent;
+    }
+    main {
+      width: 100%; max-width: 380px;
+      padding: 32px 24px 24px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--r-xl);
+      box-shadow: 0 16px 40px rgba(255, 199, 46, 0.28), 0 4px 12px rgba(31, 35, 34, 0.06);
+      animation: rise .4s ease-out both;
+    }
+    .wordmark { display: block; width: 150px; height: auto; margin: 0 auto 24px; }
+    h1 { font-size: 1.6rem; font-weight: 800; line-height: 1.15; margin-bottom: 8px; }
+    p { color: var(--muted); font-size: 1rem; line-height: 1.5; margin-bottom: 24px; }
+    .btn {
+      display: flex; align-items: center; justify-content: center;
+      min-height: 52px; padding: 12px 16px; margin-bottom: 12px;
+      border-radius: var(--r-md);
+      font: inherit; font-size: 1.05rem; font-weight: 700; text-decoration: none;
+      transition: transform .12s ease-out, box-shadow .12s ease-out;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+    .primary { background: var(--yellow); color: var(--ink); box-shadow: 0 6px 16px var(--glow); }
+    .secondary { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); margin-bottom: 0; }
+    .note { margin: 20px 0 0; font-size: .8rem; color: var(--muted); }
+    .note a { color: var(--ink); font-weight: 600; }
+    @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { main { animation: none; } .btn { transition: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="wordmark" src="../assets/beeyyo_yellow_wordmark_on-soft.png" alt="beeyyo">
+    <h1 id="title">Opening beeyyo…</h1>
+    <p id="hint">If the app doesn't open, tap below. Don't have it yet? Get it from Google Play.</p>
+    <a class="btn primary" id="open" href="#">Open in beeyyo</a>
+    <a class="btn secondary" id="install" href="#">Get it on Google Play</a>
+    <p class="note"><a href="https://beeyyo.com/">beeyyo.com</a></p>
+  </main>
+  <script>
+    (function () {
+      var PKG = 'com.beeyo.customer';
+      var params = new URLSearchParams(location.search);
+      var id = params.get('id') || '';
+      // Ids are uuids/slugs; anything else is dropped rather than passed on.
+      if (!/^[A-Za-z0-9_-]{1,64}$/.test(id)) id = '';
+
+      var store = 'https://play.google.com/store/apps/details?id=' + PKG +
+        '&referrer=' + encodeURIComponent('product_id=' + id);
+      var path = id ? 'product/' + id : 'product';
+
+      var openBtn = document.getElementById('open');
+      var installBtn = document.getElementById('install');
+      installBtn.href = store;
+
+      if (/android/i.test(navigator.userAgent)) {
+        // Chrome (and in-app browsers built on it) open the app when it's
+        // installed and go to browser_fallback_url, the Play Store, when not.
+        var intent = 'intent://' + path + '#Intent;scheme=beeyo;package=' + PKG +
+          ';S.browser_fallback_url=' + encodeURIComponent(store) + ';end';
+        openBtn.href = intent;
+        location.replace(intent);
+      } else {
+        // No iOS build yet; desktop can't open the app either.
+        openBtn.href = 'beeyo://' + path;
+        document.getElementById('title').textContent = 'beeyyo is on Android';
+        document.getElementById('hint').textContent =
+          'Open this link on your Android phone to see the product in the beeyyo app.';
+      }
+    })();
+  </script>
+</body>
+</html>
