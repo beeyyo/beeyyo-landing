@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.beeyo.customer",
+      "sha256_cert_fingerprints": [
+        "00:5B:EA:A0:51:A7:2E:F8:C5:61:FB:19:56:79:99:83:6C:DF:A9:66:0C:BC:39:48:0F:F1:28:AF:5A:3D:3E:C4",
+        "68:38:B0:CF:23:56:74:DB:D2:EE:ED:E7:D4:32:08:EE:DE:37:DB:CF:1D:FD:3B:25:4D:D3:8E:98:09:10:BE:1B"
+      ]
+    }
+  }
+]
