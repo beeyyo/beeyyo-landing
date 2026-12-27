@@ -309,6 +309,7 @@
     }
 
     .launch-card { margin-top: 28px; max-width: 470px; padding: 20px; border: 1px solid rgba(26, 15, 22, 0.1); border-radius: 22px; background: linear-gradient(135deg, #fff8df, #fff); box-shadow: 0 12px 30px rgba(116, 79, 14, 0.08); }
+    .launch-card[hidden], .signup-success[hidden], .signup-form[hidden], #goto-app[hidden] { display: none; }
     .launch-card h2 { font-size: 1.05rem; line-height: 1.35; }
     .launch-card > p { margin-top: 6px; color: var(--muted); font-size: 0.82rem; line-height: 1.5; }
     .signup-form { display: grid; gap: 11px; margin-top: 15px; }
@@ -323,6 +324,10 @@
     .signup-button:hover { background: #38252f; }
     .signup-button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
     .signup-button:disabled { cursor: wait; opacity: 0.65; }
+    .get-app { margin-top: 22px; min-width: 180px; }
+    .signup-success { display: flex; align-items: center; gap: 14px; margin-top: 14px; padding: 14px; border-radius: 16px; background: rgba(255, 199, 46, 0.16); }
+    .signup-success img { width: 76px; height: 76px; object-fit: contain; flex: 0 0 76px; }
+    .signup-success p { margin-top: 5px; color: var(--muted); font-size: 0.82rem; line-height: 1.5; }
     .form-status { min-height: 1.3em; color: #5a4100; font-size: 0.78rem; }
     .video-preview { position: relative; display: grid; place-items: center; overflow: hidden; width: 100%; aspect-ratio: 16 / 9; margin-top: 22px; border: 1px solid rgba(26, 15, 22, 0.1); border-radius: 20px; background: radial-gradient(circle at 75% 20%, rgba(255,255,255,.7), transparent 25%), linear-gradient(135deg, #ffe396, #ffc72e 55%, #f7bd00); box-shadow: 0 14px 35px rgba(116, 79, 14, 0.13); text-align: center; }
     .video-preview::before, .video-preview::after { position: absolute; content: ''; border: 1px solid rgba(255,255,255,.52); border-radius: 50%; }
@@ -437,6 +442,7 @@
         box-shadow: 0 4px 14px rgba(116, 79, 14, 0.05);
         font-size: 0.82rem;
       }
+      .get-app { align-self: flex-start; }
       .socials {
         margin-top: 14px;
         font-size: 0.68rem;
@@ -629,17 +635,23 @@
         <span>Made for <strong>Kasaragod, Kerala</strong></span>
       </p>
 
-      <section class="launch-card" aria-labelledby="launch-title">
-        <h2 id="launch-title">On Android? Your next grocery run starts here.</h2>
-        <p>Share your number to continue to beeyyo or get a one-time iOS launch update. We’ll only use it for this request.</p>
+      <button class="signup-button get-app" id="goto-app" type="button">Go to app</button>
+
+      <section class="launch-card" id="launch-card" aria-labelledby="launch-title" hidden>
+        <h2 id="launch-title">Be the first to know when beeyyo arrives on iPhone.</h2>
+        <p>Leave your number for one iOS launch update. We’ll only use it for this update.</p>
+        <div class="signup-success" id="signup-success" hidden>
+          <img src="assets/beeyyo_mascot.png" alt="Happy beeyyo bee mascot" />
+          <div><h2>You’re on the list!</h2><p>Our little bee will buzz you when beeyyo lands on iPhone. Thanks for joining us!</p></div>
+        </div>
         <form class="signup-form" id="launch-form" method="post" target="signup-frame">
           <label class="phone-label" for="mobile-number">Mobile number</label>
           <input class="phone-input" id="mobile-number" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91 98765 43210" pattern="[+0-9() .-]{8,20}" maxlength="20" required />
           <label class="trap-field" aria-hidden="true">Leave this field empty<input name="website" tabindex="-1" autocomplete="off" /></label>
           <input type="hidden" name="source" id="signup-source" value="website" />
-          <input type="hidden" name="consentText" value="I agree to be contacted once by SMS or phone about the beeyyo iOS launch or to continue to the app." />
-          <label class="consent-row"><input type="checkbox" name="consent" value="yes" required /><span>I agree to be contacted about the beeyyo iOS launch or to continue to the app. I can request deletion at any time. See our <a href="privacy-policy.html">Privacy Policy</a>.</span></label>
-          <button class="signup-button" id="signup-button" type="submit">Continue</button>
+          <input type="hidden" name="consentText" value="I agree to receive one SMS or phone call about the beeyyo iOS launch." />
+          <label class="consent-row"><input type="checkbox" name="consent" value="yes" required /><span>I agree to receive one message or call about the beeyyo iOS launch. I can request deletion at any time. See our <a href="privacy-policy.html">Privacy Policy</a>.</span></label>
+          <button class="signup-button" id="signup-button" type="submit">Notify me</button>
           <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
         </form>
         <iframe title="Waitlist signup result" id="signup-frame" name="signup-frame" hidden></iframe>
@@ -681,7 +693,7 @@
 
     <section class="phone-wrap">
       <div class="phone">
-        <img src="assets/beeyyo_yellow_splash_yellow_1290x2796.png" alt="Preview of the beeyyo grocery delivery app splash screen" />
+        <img src="assets/beeyyo_yellow_splash_web.png" alt="Preview of the beeyyo grocery delivery app splash screen" />
       </div>
     </section>
   </main>
@@ -696,28 +708,67 @@
       var status = document.getElementById('form-status');
       var button = document.getElementById('signup-button');
       var frame = document.getElementById('signup-frame');
+      var launchCard = document.getElementById('launch-card');
+      var signupSuccess = document.getElementById('signup-success');
+      var launchForm = document.getElementById('launch-form');
+      var getAppButton = document.getElementById('goto-app');
       var params = new URLSearchParams(location.search);
-      var source = params.get('source') || 'website';
+      var isQrSource = (params.get('source') || '').toLowerCase() === 'qr';
+      var source = isQrSource ? 'qr' : 'website';
       var isAndroid = /android/i.test(navigator.userAgent);
       var isAppleMobile = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-      var isDesktop = !isAndroid && !isAppleMobile && !/Mobile/i.test(navigator.userAgent);
+      var hasJoinedWaitlist = false;
       var submitted = false;
 
-      document.getElementById('signup-source').value = /^[a-z0-9_-]{1,40}$/i.test(source) ? source : 'website';
+      try { hasJoinedWaitlist = localStorage.getItem('beeyyo-ios-waitlist-joined') === 'yes'; } catch (error) {}
       if (WAITLIST_ENDPOINT) form.action = WAITLIST_ENDPOINT;
+
+      function showWaitlist() {
+        launchCard.hidden = false;
+        if (hasJoinedWaitlist) {
+          launchForm.hidden = true;
+          signupSuccess.hidden = false;
+        } else {
+          launchForm.hidden = false;
+          signupSuccess.hidden = true;
+        }
+        launchCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      function continueToApp() {
+        if (isAndroid) {
+          location.href = 'https://play.google.com/store/apps/details?id=com.beeyo.customer';
+        } else if (isAppleMobile) {
+          source = isQrSource ? 'qr' : 'get-app';
+          document.getElementById('signup-source').value = source;
+          showWaitlist();
+        } else {
+          location.href = 'https://app.beeyyo.com/';
+        }
+      }
+
+      getAppButton.addEventListener('click', continueToApp);
+
+      if (isQrSource && isAndroid) {
+        location.replace('https://play.google.com/store/apps/details?id=com.beeyo.customer');
+      } else if (isQrSource && isAppleMobile && !hasJoinedWaitlist) {
+        document.getElementById('signup-source').value = 'qr';
+        showWaitlist();
+      }
 
       function finishSignup(success) {
         if (!submitted) return;
         submitted = false;
         button.disabled = false;
         if (success) {
-          status.textContent = 'You’re all set! Taking you to the right place…';
-          if (isAndroid) {
-            location.href = 'https://beeyyo.com/p/';
-          } else if (isDesktop && source.toLowerCase() === 'qr') {
+          status.textContent = '';
+          hasJoinedWaitlist = true;
+          try { localStorage.setItem('beeyyo-ios-waitlist-joined', 'yes'); } catch (error) {}
+          launchForm.hidden = true;
+          signupSuccess.hidden = false;
+          getAppButton.hidden = true;
+          if (!isAppleMobile) {
             location.href = 'https://app.beeyyo.com/';
-          } else {
-            status.textContent = isAppleMobile ? 'You’re on the iOS early list. Thanks for being here—enjoy the beeyyo preview!' : 'You’re on the update list. Thanks for stopping by to explore beeyyo!';
           }
         } else {
           status.textContent = 'We couldn’t save that just now. Please try again in a moment.';
