@@ -274,6 +274,12 @@
     .location svg { color: var(--gold); flex-shrink: 0; }
     .location strong { color: var(--ink); }
 
+    .malayalam-copy { margin-top: 14px; font-size: clamp(1rem, 1.8vw, 1.2rem); font-weight: 700; line-height: 1.55; color: #563900; }
+    .essentials { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; max-width: 480px; margin-top: 20px; }
+    .essential-item { min-width: 0; padding: 11px 6px 9px; border: 1px solid rgba(26, 15, 22, 0.07); border-radius: 16px; background: rgba(255,255,255,.88); box-shadow: 0 5px 16px rgba(116,79,14,.06); text-align: center; }
+    .essential-art { display: grid; width: 48px; height: 48px; place-items: center; margin: 0 auto 6px; border-radius: 15px; background: linear-gradient(145deg, #fff4cd, #ffe396); font-size: 1.7rem; }
+    .essential-item span:last-child { display: block; color: #51454d; font-size: 0.68rem; font-weight: 600; line-height: 1.3; }
+
     .socials {
       margin-top: 24px;
       color: rgba(26, 15, 22, 0.45);
@@ -359,6 +365,11 @@
       color: rgba(26, 15, 22, 0.4);
       z-index: 1;
     }
+    @media (min-width: 861px) {
+      body { display: block; }
+      main { margin: 0 auto; }
+      footer { position: static; margin: 0 auto; padding: 14px 16px 18px; }
+    }
     .support-link {
       color: var(--ink);
       font-weight: 600;
@@ -442,6 +453,11 @@
         box-shadow: 0 4px 14px rgba(116, 79, 14, 0.05);
         font-size: 0.82rem;
       }
+      .malayalam-copy { margin-top: 12px; font-size: 1rem; }
+      .essentials { gap: 7px; margin-top: 16px; }
+      .essential-item { padding: 9px 3px 8px; border-radius: 13px; }
+      .essential-art { width: 42px; height: 42px; font-size: 1.5rem; }
+      .essential-item span:last-child { font-size: 0.61rem; }
       .get-app { align-self: flex-start; }
       .socials {
         margin-top: 14px;
@@ -583,6 +599,7 @@
       }
       .tagline { margin-top: 12px; font-size: 0.91rem; line-height: 1.6; }
       .location { margin-top: 13px; font-size: 0.76rem; }
+      .malayalam-copy { font-size: 0.91rem; }
       .socials { margin-top: 12px; font-size: 0.63rem; }
       .flappy-game { padding: 16px; border-radius: 23px; }
       .game-heading h2 { font-size: 1.12rem; }
@@ -629,13 +646,21 @@
         Your everyday essentials, snacks and fresh finds—delivered with a little more joy.
         Beeyyo is here for <strong class="area">Kasaragod</strong>.
       </p>
+      <p class="malayalam-copy" lang="ml">ഇനി നിത്യോപയോഗ സാധനങ്ങൾ വീട്ടുപടിക്കൽ! ബീയ്യോ ആപ്പ് ഇപ്പോൾ തന്നെ ഡൗൺലോഡ് ചെയ്യൂ.</p>
 
       <p class="location">
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
         <span>Made for <strong>Kasaragod, Kerala</strong></span>
       </p>
 
-      <button class="signup-button get-app" id="goto-app" type="button">Go to app</button>
+      <div class="essentials" aria-label="Everyday essentials available on beeyyo">
+        <div class="essential-item"><span class="essential-art" aria-hidden="true">🥬</span><span lang="ml">പച്ചക്കറികൾ</span></div>
+        <div class="essential-item"><span class="essential-art" aria-hidden="true">🍚</span><span lang="ml">പലചരക്ക്</span></div>
+        <div class="essential-item"><span class="essential-art" aria-hidden="true">🥛</span><span lang="ml">പാൽ &amp; മുട്ട</span></div>
+        <div class="essential-item"><span class="essential-art" aria-hidden="true">🍞</span><span lang="ml">സ്നാക്സ് &amp; ബ്രെഡ്</span></div>
+      </div>
+
+      <button class="signup-button get-app" id="goto-app" type="button">DOWNLOAD APP NOW</button>
 
       <section class="launch-card" id="launch-card" aria-labelledby="launch-title" hidden>
         <h2 id="launch-title">Be the first to know when beeyyo arrives on iPhone.</h2>
